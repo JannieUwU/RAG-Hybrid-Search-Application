@@ -780,8 +780,10 @@ async def send_verification_code(request: SendVerificationCode):
     logger.info(f"=== EMAIL SEND REQUEST RECEIVED FOR: {email} ===")
 
     # Check if email is already registered
+    logger.info(f"[SEND_CODE] Checking if email exists: {email}")
     if email_exists(email):
-        raise HTTPException(status_code=400, detail="Email already registered")
+        logger.info(f"[SEND_CODE] Email already registered: {email}")
+        raise HTTPException(status_code=400, detail="This email is already registered")
 
     # Generate verification code
     code = generate_verification_code()
@@ -837,7 +839,7 @@ async def register(user: UserRegister):
 
     # Check if email exists
     if email_exists(user.email):
-        raise HTTPException(status_code=400, detail="Email already registered")
+        raise HTTPException(status_code=400, detail="This email is already registered")
 
     # Validate password strength
     if len(user.password) < 6:
@@ -2123,4 +2125,5 @@ if __name__ == "__main__":
     # Start uvicorn server
     uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
 
-# Force reload
+# Force reload - trigger change
+

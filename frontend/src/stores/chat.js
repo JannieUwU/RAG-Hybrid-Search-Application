@@ -174,12 +174,17 @@ export const useChatStore = defineStore('chat', () => {
         errorContent = '身份验证Failed，请重新Login。'
       } else if (error.response?.status === 500) {
         errorContent = 'Server error，请稍后重试。如果问题持续，请检查 API Configuration。'
+      } else if (error.response?.status === 400 && error.response?.data?.detail) {
+        // Show specific 400 error messages (like "No API key configured")
+        errorContent = `请求错误: ${error.response.data.detail}`
       } else if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
         errorContent = 'Request timeout，请检查网络连接后重试。'
       } else if (!navigator.onLine) {
         errorContent = '网络连接已断开，请检查您的网络Settings。'
       } else {
-        errorContent = '抱歉，发生了Unknown error，请稍后重试。请确保已Login并Configuration了正确的 API Key。'
+        // Show the actual error message if available
+        const actualError = error.response?.data?.detail || error.response?.data?.message || error.message
+        errorContent = actualError ? `错误: ${actualError}` : '抱歉，发生了Unknown error，请稍后重试。请确保已Login并Configuration了正确的 API Key。'
       }
 
       // Update the temp message with error content

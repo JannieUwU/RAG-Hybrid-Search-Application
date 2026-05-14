@@ -1,8 +1,12 @@
+# ===========================
 # Python
+# ===========================
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
+*.pyd
+*.pyo
 .Python
 build/
 develop-eggs/
@@ -20,8 +24,6 @@ wheels/
 .installed.cfg
 *.egg
 MANIFEST
-*.manifest
-*.spec
 pip-log.txt
 pip-delete-this-directory.txt
 .tox/
@@ -34,23 +36,47 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 htmlcov/
+.ipynb_checkpoints
 
+# ===========================
 # Virtual Environment
+# ===========================
 venv/
 ENV/
 env/
-.venv
+.venv/
 
-# IDEs
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
+# ===========================
+# Environment Variables (secrets)
+# ===========================
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
 
+# ===========================
+# Database files
+# ===========================
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+backend/app/core/*.db
+backend/app/core/*.db-shm
+backend/app/core/*.db-wal
+
+# ===========================
 # Frontend
+# ===========================
 node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.DS_Store
 /dist/
 npm-debug.log*
 yarn-debug.log*
@@ -58,70 +84,59 @@ yarn-error.log*
 .npm
 .eslintcache
 
-# Environment variables
-.env
-.env.local
-.env.*.local
-*.env
+# ===========================
+# Backend runtime data
+# ===========================
+backend/uploads/
+backend/vector_db/
+backend/data/*.db
+backend/backups/
+backend/backups_temp/
+backend/__pycache__/
 
+# ===========================
 # Logs
+# ===========================
 *.log
 logs/
 *.log.*
 
-# Database
-*.db
-*.sqlite
-*.sqlite3
-
-# OS
-Thumbs.db
-.DS_Store
-
-# Test reports and screenshots
-tests/reports/*.html
-tests/reports/assets/
-tests/screenshots/*.png
-
-# Selenium
+# ===========================
+# Test artifacts
+# ===========================
+tests/reports/
+tests/screenshots/
+tests/__pycache__/
+tests/pages/__pycache__/
+backend/tests/reports/
 .wdm/
 *.side.log
 
-# Temporary files
-*.tmp
-*.temp
-*.bak
+# ===========================
+# Documentation
+# ===========================
+docs/
+
+# ===========================
+# Editor / AI tool local config
+# ===========================
+.claude/
+
+# ===========================
+# IDEs
+# ===========================
+.vscode/
+.idea/
 *.swp
+*.swo
 *~
 
-# Build artifacts
-*.pyc
-*.pyo
-*.pyd
-.Python
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# Documents (optional - comment out if you want to include)
-# document/
-
-# Backend specific
-backend/uploads/
-backend/vector_db/
-backend/*.db
-
-# Frontend specific
-frontend/.DS_Store
-frontend/dist/
-frontend/node_modules/
-
-# macOS
+# ===========================
+# OS
+# ===========================
 .DS_Store
 .AppleDouble
 .LSOverride
-
-# Windows
 Thumbs.db
 ehthumbs.db
 Desktop.ini
@@ -133,7 +148,14 @@ $RECYCLE.BIN/
 *.msp
 *.lnk
 
-# Problem files
+# ===========================
+# Temporary / build artifacts
+# ===========================
+*.tmp
+*.temp
+*.bak
+*.manifest
+*.spec
 nul
 backend/nul
 frontend/nul

@@ -155,10 +155,14 @@ const sendCode = async () => {
         }
       }, 1000)
     } else {
-      formErrors.value.email = res.error
+      // Display the specific error message from backend (e.g., "Email already registered")
+      formErrors.value.email = res.error || 'Failed to send code'
     }
   } catch (err) {
-    formErrors.value.email = 'Failed to send code'
+    // This catch block shouldn't normally execute since errors are handled in authStore
+    // But if it does, try to extract the error message
+    const errorMessage = err.response?.data?.detail || err.message || 'Failed to send code'
+    formErrors.value.email = errorMessage
     console.error('Send code failed:', err)
   } finally {
     codeSending.value = false

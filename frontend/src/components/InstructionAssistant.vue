@@ -126,6 +126,7 @@
 import { ref, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import storage from '@/services/storage.service'
+import secureStorage from '@/services/secureStorage.service'
 import { API_URLS } from '@/config/endpoints'
 
 const emit = defineEmits(['close'])
@@ -164,7 +165,7 @@ const handleOptimize = async (mode) => {
   optimizedPrompt.value = '' // Clear previous result
 
   try {
-    const token = storage.get('token')
+    const token = await secureStorage.getSecure('token')
     if (!token) {
       throw new Error('Please login first')
     }
@@ -190,7 +191,7 @@ const handleOptimize = async (mode) => {
           showClose: true
         })
         // Clear local storage
-        storage.remove('token')
+        await secureStorage.removeSecure('token')
         storage.remove('user')
         // Redirect to login page
         setTimeout(() => {

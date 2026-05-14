@@ -208,7 +208,7 @@ def create_user(username: str, email: str, hashed_password: str) -> Optional[int
         if "username" in str(e):
             raise ValueError("Username already exists")
         elif "email" in str(e):
-            raise ValueError("Email already registered")
+            raise ValueError("This email is already registered")
         raise
 
 @cached(ttl=600, key_prefix="user:username")

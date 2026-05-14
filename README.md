@@ -1,68 +1,64 @@
 # Vue3 RAG Hybrid Search Application
 
-A full-stack RAG (Retrieval-Augmented Generation) hybrid search application built with Vue 3 and FastAPI.
+A full-stack RAG (Retrieval-Augmented Generation) application with hybrid search, built with Vue 3 + FastAPI. Supports multi-user document management, AI-powered chat, and intelligent knowledge retrieval.
 
-## 🌟 Features
+## Features
 
-- **Intelligent Search**: Advanced RAG system with hybrid search capabilities
-- **Real-time Chat**: Interactive conversation interface with AI-powered responses
-- **Document Management**: Upload and manage documents for knowledge retrieval
-- **User Authentication**: Secure JWT-based authentication system
-- **Modern UI**: Responsive interface built with Vue 3 and Tailwind CSS
-- **API Documentation**: Auto-generated Swagger/OpenAPI documentation
+- **Hybrid RAG Search** — combines dense vector search with BM25 keyword search and reranking
+- **Multi-model AI Chat** — supports OpenAI, Anthropic Claude, and other LLM providers via LiteLLM
+- **Document Management** — upload PDFs, auto-chunk, embed, and index into per-user knowledge bases
+- **Long-term Memory** — persistent conversation memory with semantic retrieval
+- **Web Search Integration** — DuckDuckGo search augmentation for real-time information
+- **User Authentication** — JWT-based auth with encrypted API key storage per user
+- **Instruction Assistant** — customizable system prompts and AI behavior configuration
+- **Rate Limiting & Caching** — built-in request rate limiting and semantic response caching
+- **Modern UI** — Vue 3 + Element Plus + Tailwind CSS with responsive design
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 vue3-rag-frontend2/
-├── frontend/              # Frontend application (Vue 3 + Vite)
-│   ├── src/              # Source code
-│   ├── public/           # Static assets
-│   └── package.json      # Frontend dependencies
+├── frontend/                  # Vue 3 + Vite frontend
+│   ├── src/
+│   │   ├── components/        # UI components (Chat, FileUpload, Config, etc.)
+│   │   ├── views/             # Page views (Dashboard, Login, Register, etc.)
+│   │   ├── stores/            # Pinia state management
+│   │   ├── services/          # API service layer
+│   │   ├── router/            # Vue Router configuration
+│   │   └── composables/       # Reusable composition functions
+│   ├── public/
+│   └── package.json
 │
-├── backend/               # Backend application (FastAPI + Python)
-│   ├── app/              # Application code
-│   │   ├── core/         # Core modules
-│   │   ├── services/     # Business services
-│   │   ├── utils/        # Utility functions
-│   │   └── main.py       # Application entry point
-│   ├── data/             # Database files
-│   ├── tests/            # Test directory
-│   └── requirements.txt  # Python dependencies
+├── backend/                   # FastAPI Python backend
+│   ├── app/
+│   │   ├── core/              # Auth, database, config, caching, rate limiting
+│   │   ├── services/          # RAG engine, embeddings, chunking, memory
+│   │   ├── api/               # API route handlers
+│   │   └── models/            # Pydantic data models
+│   ├── main.py                # Application entry point
+│   ├── requirements.txt       # Python dependencies
+│   └── .env.example           # Environment variable template
 │
-├── docs/                  # Project documentation
-├── deployment/            # Deployment configurations
-├── tools/                 # Development tools
-└── .github/               # GitHub configurations
+├── docs/                      # Architecture and API documentation
+├── deployment/                # Docker and deployment configs
+└── tests/                     # Integration tests
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
-- **Node.js** 18+ and npm
-- **Python** 3.11+
-- **OpenAI API Key** (for AI features)
+- Node.js 18+
+- Python 3.11+
+- An API key for at least one LLM provider (OpenAI, Anthropic, etc.)
 
-### Frontend Setup
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-The frontend will be available at: http://localhost:5173
-
-### Backend Setup
+### 1. Backend
 
 ```bash
 cd backend
 
-# Create virtual environment
+# Create and activate virtual environment
 python -m venv venv
-
-# Activate virtual environment
 # Windows:
 venv\Scripts\activate
 # macOS/Linux:
@@ -71,137 +67,114 @@ source venv/bin/activate
 # Install dependencies
 pip install -r requirements.txt
 
-# Configure environment variables
+# Configure environment
 cp .env.example .env
-# Edit .env and add your API keys
+# Edit .env and fill in your API keys
 
-# Run the server
-python -m uvicorn main:app --reload
+# Start the server
+python -m uvicorn main:app --reload --port 8000
 ```
 
-The backend will be available at: http://localhost:8000
+Backend available at: http://localhost:8000
+API docs: http://localhost:8000/docs
 
-API Documentation: http://localhost:8000/docs
+### 2. Frontend
 
-## 🛠️ Technology Stack
-
-### Frontend
-
-- **Vue 3** - Progressive JavaScript framework
-- **Vite** - Next-generation frontend build tool
-- **Element Plus** - Vue 3 UI component library
-- **Tailwind CSS** - Utility-first CSS framework
-- **Pinia** - Vue state management
-- **Axios** - HTTP client
-
-### Backend
-
-- **FastAPI** - Modern Python web framework
-- **Python 3.11+** - Programming language
-- **SQLite/PostgreSQL** - Database
-- **OpenAI API** - AI integration
-- **Uvicorn** - ASGI server
-- **Pydantic** - Data validation
-- **JWT** - Authentication
-
-## 📚 Documentation
-
-- [API Documentation](./docs/api/) - API endpoints and usage
-- [Architecture Documentation](./docs/architecture/) - System design and architecture
-- [Development Guide](./docs/development/) - Development setup and guidelines
-- [Deployment Guide](./docs/deployment/) - Deployment instructions
-
-## 🔧 Configuration
-
-### Frontend Configuration
-
-Edit `frontend/.env`:
-
-```env
-VITE_API_BASE_URL=http://localhost:8000
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
-### Backend Configuration
+Frontend available at: http://localhost:5173
 
-Edit `backend/.env`:
+## Configuration
+
+### Backend (`backend/.env`)
 
 ```env
-# OpenAI API
-OPENAI_API_KEY=your_openai_api_key_here
+# LLM Providers (add the ones you use)
+OPENAI_API_KEY=your_openai_api_key
+ANTHROPIC_API_KEY=your_anthropic_api_key
+
+# Security (required)
+SECRET_KEY=your_jwt_secret_key
+MASTER_ENCRYPTION_KEY=your_encryption_key   # generate with: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 
 # Database
 DATABASE_TYPE=sqlite
 DATABASE_URL=sqlite:///./data/database.db
-
-# Security
-SECRET_KEY=your_secret_key_here
-MASTER_ENCRYPTION_KEY=your_encryption_key_here
 
 # Application
 ENVIRONMENT=development
 DEBUG=true
 ```
 
-## 🧪 Testing
+### Frontend (`frontend/.env`)
 
-### Frontend Tests
-
-```bash
-cd frontend
-npm run test
+```env
+VITE_API_BASE_URL=http://localhost:8000
 ```
 
-### Backend Tests
+## Technology Stack
+
+### Frontend
+| Technology | Purpose |
+|---|---|
+| Vue 3 + Vite | UI framework and build tool |
+| Element Plus | Component library |
+| Tailwind CSS | Utility-first styling |
+| Pinia | State management |
+| Vue Router | Client-side routing |
+| Axios | HTTP client |
+
+### Backend
+| Technology | Purpose |
+|---|---|
+| FastAPI | Web framework |
+| SQLAlchemy + SQLite | Database ORM and storage |
+| OpenAI / Anthropic / LiteLLM | LLM integration |
+| DuckDB | Vector storage for RAG |
+| rerankers + FlashRank | Search result reranking |
+| PyJWT + bcrypt | Authentication |
+| DuckDuckGo Search | Web search augmentation |
+
+## API Overview
+
+| Endpoint | Description |
+|---|---|
+| `POST /auth/register` | User registration |
+| `POST /auth/login` | Login, returns JWT |
+| `POST /chat` | Send message, get AI response (SSE streaming) |
+| `POST /upload` | Upload document to knowledge base |
+| `GET /documents` | List user's documents |
+| `DELETE /documents/{id}` | Delete a document |
+| `GET /config` | Get user AI configuration |
+| `PUT /config` | Update AI model and behavior settings |
+
+Full interactive docs at `/docs` when the backend is running.
+
+## Development
+
+### Run backend tests
 
 ```bash
 cd backend
-pytest tests/
+pytest tests/ -v
 ```
 
-## 📦 Deployment
-
-### Docker Deployment
+### Build frontend for production
 
 ```bash
-# Build and run with Docker Compose
-docker-compose up -d
+cd frontend
+npm run build
+# Output in frontend/dist/
 ```
 
-### Manual Deployment
+## Deployment
 
-See [Deployment Guide](./docs/deployment/) for detailed instructions.
+See [deployment/](./deployment/) for Docker Compose and manual deployment instructions.
 
-## 🔐 Security
+## License
 
-- JWT-based authentication
-- API key encryption
-- Rate limiting
-- CORS configuration
-- Input validation
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.
-
-## 📧 Contact
-
-For questions and support, please open an issue on GitHub.
-
-## 🙏 Acknowledgments
-
-- OpenAI for the AI API
-- FastAPI community
-- Vue.js community
-- All contributors
-
----
-
-**Built with ❤️ using Vue 3 and FastAPI**
+MIT License — see [LICENSE](./LICENSE) for details.
